@@ -13,7 +13,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "liznews-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "283019fe-5990-41bc-bd6a-7d4d6a994708"
 migrations_dir = "migrations"
 
 # --- Standalone Worker alternative (do NOT enable both) ---
