@@ -1,0 +1,212 @@
+/* liznews — dark teal neon, Tokyo at night. Near-black, compact, slightly rounded. */
+@font-face {
+  font-family: "Iosevka";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/iosevka@latest/latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Iosevka";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://cdn.jsdelivr.net/fontsource/fonts/iosevka@latest/latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --bg: #070a0a;            /* near-black, barely teal */
+  --surface: #0d1212;
+  --surface-2: #111818;
+  --text: #d7e4e0;
+  --muted: #7d8f8b;
+  --teal: #2dd4bf;          /* neon teal highlight */
+  --teal-dim: #1f9d8d;
+  --pink: #c98a96;          /* muted dusty rose — not bold hot pink */
+  --pink-dim: #a86f7a;
+  --border: #1c2625;
+  --radius: 6px;            /* a tiny bit rounded */
+  /* Subtle glow only — a hint, not a halo. */
+  --glow-teal: 0 0 6px rgba(45, 212, 191, 0.25);
+  --glow-pink: 0 0 6px rgba(201, 138, 150, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Iosevka", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand { display: flex; align-items: center; gap: 8px; }
+
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--teal-dim);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  box-shadow: var(--glow-teal);
+  line-height: 0.7;
+}
+.logo .chev { font-size: 9px; }
+.logo .up { color: var(--teal); }
+.logo .down { color: var(--pink); }
+
+.wordmark {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  color: var(--teal);
+  text-shadow: var(--glow-teal);
+}
+
+.sorts { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.sort {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.sort:hover { color: var(--text); }
+.sort.active {
+  color: var(--teal);
+  border-color: var(--teal-dim);
+  box-shadow: var(--glow-teal);
+}
+
+main { max-width: 760px; margin: 0 auto; padding: 12px 16px 24px; }
+
+.submit { margin-bottom: 12px; }
+.submit-toggle {
+  background: var(--surface);
+  border: 1px solid var(--teal-dim);
+  border-radius: var(--radius);
+  color: var(--teal);
+  font: inherit;
+  padding: 6px 10px;
+  cursor: pointer;
+  box-shadow: var(--glow-teal);
+}
+.submit-toggle:hover { background: var(--surface-2); }
+
+#post-form {
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 10px;
+}
+#post-form[hidden] { display: none; }
+#post-form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+#post-form label em { font-style: normal; color: var(--muted); opacity: 0.8; }
+#post-form input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  padding: 7px 9px;
+  width: 100%;
+}
+#post-form input:focus {
+  outline: none;
+  border-color: var(--teal-dim);
+  box-shadow: var(--glow-teal);
+}
+.form-actions { display: flex; gap: 8px; }
+.form-actions button {
+  background: var(--teal);
+  border: 1px solid var(--teal);
+  border-radius: var(--radius);
+  color: #052825;
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.form-actions button.ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--muted);
+  font-weight: 400;
+}
+.form-error { color: var(--pink); font-size: 13px; margin: 0; }
+
+.posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.post {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.votes { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 26px; }
+.vote {
+  background: transparent;
+  border: none;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.vote.up:hover, .vote.up.on { color: var(--teal); text-shadow: var(--glow-teal); }
+.vote.down:hover, .vote.down.on { color: var(--pink); text-shadow: var(--glow-pink); }
+.score { font-size: 13px; font-weight: 700; color: var(--text); }
+.score.negative { color: var(--pink); }
+.post-body { min-width: 0; }
+.post-title { font-size: 15px; }
+.post-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.post-meta .domain { color: var(--muted); }
+.delete {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  padding: 0;
+  cursor: pointer;
+}
+.delete:hover { color: var(--pink); text-decoration: underline; }
+
+.empty { color: var(--muted); }
+
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+  color: var(--muted);
+  font-size: 12px;
+}
+footer p { margin: 0; }

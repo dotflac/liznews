@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>liznews</title>
+  <meta name="description" content="liznews — a tiny link board for internet friends. Share links, vote on them.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><span class="chev up">▲</span><span class="chev down">▼</span></span>
+      <span class="wordmark">liznews</span>
+    </div>
+    <nav class="sorts" aria-label="Sort links">
+      <button class="sort active" data-sort="new" type="button">new</button>
+      <button class="sort" data-sort="today" type="button">top today</button>
+      <button class="sort" data-sort="week" type="button">top this week</button>
+      <button class="sort" data-sort="top" type="button">top all time</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="submit" aria-label="Share a link">
+      <button id="toggle-form" class="submit-toggle" type="button">+ share a link</button>
+      <form id="post-form" hidden>
+        <label>
+          <span>title</span>
+          <input name="title" type="text" maxlength="200" required placeholder="a good title">
+        </label>
+        <label>
+          <span>url</span>
+          <input name="url" type="url" required placeholder="https://example.com/cool-thing">
+        </label>
+        <label>
+          <span>your name <em>(optional, remembered in this browser)</em></span>
+          <input name="name" type="text" maxlength="40" placeholder="sniff">
+        </label>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit">post it</button>
+          <button type="button" id="cancel-form" class="ghost">cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-label="Links">
+      <ol id="posts" class="posts"></ol>
+      <p id="empty" class="empty" hidden>Nothing here yet. Be the first to post something.</p>
+      <p id="load-error" class="form-error" role="alert" hidden>Couldn't load the board. Try refreshing.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>made by liz ♡</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

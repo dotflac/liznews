@@ -1,0 +1,24 @@
+# liznews — Cloudflare Pages + Functions + D1
+# Primary deploy target: Pages (public/ + functions/).
+# See README.md for the GitHub-connected Pages flow and the
+# standalone-Worker alternative (src/index.js).
+
+name = "liznews"
+compatibility_date = "2026-12-13"
+pages_build_output_dir = "public"
+
+# D1 database. Create it first (README step 2), then paste the
+# real database_id here. Until then `wrangler pages dev` / deploy
+# will fail on the binding — that is expected, not a code bug.
+[[d1_databases]]
+binding = "DB"
+database_name = "liznews-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# --- Standalone Worker alternative (do NOT enable both) ---
+# If you would rather deploy this as a single Worker (no Pages),
+# comment out `pages_build_output_dir` above and uncomment:
+# main = "src/index.js"
+# [assets]
+# directory = "./public"
